@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login | BookMyShow</title>
+</head>
+<body>
+
+<h2>Login</h2>
+
+<input id="email" placeholder="Email"><br><br>
+<input id="password" type="password" placeholder="Password"><br><br>
+
+<button onclick="login()">Login</button>
+
+<p id="msg"></p>
+
+<script>
+    function login() {
+        fetch("/api/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                email: email.value,
+                password: password.value
+            })
+        })
+            .then(res => {
+                if (!res.ok) throw new Error("Invalid credentials");
+                return res.json();
+            })
+            .then(user => {
+
+                console.log("LOGIN RESPONSE:", user); // 🔥 DEBUG
+
+                localStorage.setItem("user", JSON.stringify(user));
+
+                // 🔥 GUARANTEED ROLE CHECK
+                if (user.role && user.role.toUpperCase() === "ADMIN") {
+                    window.location.href = "/admin/admin.html";
+                } else {
+                    window.location.href = "/index.html";
+                }
+            })
+            .catch(err => alert(err.message));
+    }
+</script>
+
+</body>
+</html>

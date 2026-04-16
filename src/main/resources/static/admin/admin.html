@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel ...  BookMyShow</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<h1> BookMyShow  ..  Admin Panel</h1>
+
+<hr>
+
+<hr>
+
+
+
+
+<h2>1 Add Movie</h2>
+<input id="movieTitle" placeholder="Title">
+<input id="movieLanguage" placeholder="Language">
+<input id="movieGenre" placeholder="Genre">
+<button onclick="addMovie()">Add Movie</button>
+
+<hr>
+
+<h2> Add Theater</h2>
+<input id="theaterName" placeholder="Theater Name">
+<input id="theaterCity" placeholder="City">
+<button onclick="addTheater()">Add Theater</button>
+
+<hr>
+
+<h2> Add Screen</h2>
+<input id="screenTheaterId" placeholder="Theater ID">
+<input id="screenName" placeholder="Screen Name">
+<input id="totalSeats" placeholder="Total Seats">
+<button onclick="addScreen()">Add Screen</button>
+
+<hr>
+
+<h2>Generate Seats</h2>
+<input id="seatScreenId" placeholder="Screen ID">
+<input id="rows" placeholder="Rows">
+<input id="cols" placeholder="Columns">
+<button onclick="generateSeats()">Generate Seats</button>
+
+<hr>
+
+<h2> Create Show</h2>
+<input id="showMovieId" placeholder="Movie ID">
+<input id="showScreenId" placeholder="Screen ID">
+<input id="startTime" placeholder="Start Time (2026-01-10T18:00)">
+<input id="endTime" placeholder="End Time (2026-01-10T21:00)">
+<button onclick="createShow()">Create Show</button>
+
+<h2>Delete Show</h2>
+<input id="deleteShowId" placeholder="Show ID">
+<button onclick="deleteShow()">Delete Show</button>
+<hr>
+
+<h2>Delete Movie</h2>
+<input id="deleteMovieId" placeholder="Movie ID">
+<button onclick="deleteMovie()">Delete Movie</button>
+
+<h2>All Shows</h2>
+<div id="showList"></div>
+
+<p id="result"></p>
+
+<script src="admin.js"></script>
+</body>
+</html>

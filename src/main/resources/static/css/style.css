@@ -1,0 +1,80 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+}
+
+h1, h2 {
+    text-align: center;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.card {
+    background: white;
+    width: 260px;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.card h3 {
+    margin-top: 0;
+}
+
+button {
+    background: #e50914;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.seat {
+    width: 40px;
+    height: 40px;
+    margin: 5px;
+    background: #ccc;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.seat.selected {
+    background: #4caf50;
+}
+
+.seat.booked {
+    background: #999;
+    cursor: not-allowed;
+}
+.seat {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+}
+
+.seat.selected {
+    background: #4caf50;
+    color: white;
+}
+
+.seat.booked {
+    background: #999;
+    color: white;
+}
